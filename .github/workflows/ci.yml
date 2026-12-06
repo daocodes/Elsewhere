@@ -1,0 +1,23 @@
+name: CI
+
+# Checks every push and pull request. Deploys are handled by Vercel's GitHub
+# integration: pushes to main go to production, other branches/PRs get previews.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck and build
+        run: npm run build
+      - name: Validate prompts
+        run: npm run check-prompts
