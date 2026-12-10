@@ -36,7 +36,7 @@ export function destination(p: LatLng, km: number, bearingDeg: number): LatLng {
 }
 
 /**
- * Great-circle arc between two points as Leaflet-ready polylines. Turf splits
+ * Great-circle arc between two points as polylines. Turf splits
  * the arc where it crosses the antimeridian, so we may get several parts.
  */
 export function arc(a: LatLng, b: LatLng, npoints = 100): LatLng[][] {

@@ -66,7 +66,7 @@ src/
     SupabaseCrowdStore.ts    stub for a real backend (TODO)
     localSubmissions.ts  the player's own answers, merged into any crowd
     index.ts             picks the store (VITE_CROWD_BACKEND)
-  components/            GameMap (Leaflet), Timer, RoundCard (plane), RevealSheet,
+  components/            GameMap (spinnable globe, d3-geo), Timer, RoundCard (plane), RevealSheet,
                          Passport, StatsModal, HowToPlay, Modal
   App.tsx                the game loop / phase state machine
   styles.css             the paper-and-stamps theme
@@ -200,13 +200,10 @@ aren't noisy.
 
 ## Map & data
 
-* **Basemap.** By default the map is drawn from the bundled Natural Earth countries (paper-colored land, faint
-  borders, a light graticule, **no labels**). It needs no API key and works offline. The Wildcard swaps in
+* **Globe.** The map is an orthographic globe drawn on a canvas with `d3-geo` from the bundled Natural Earth
+  countries (paper-colored land, faint borders, a light graticule, **no labels**). Drag to spin it, scroll / pinch /
+  the +/− buttons to zoom, tap to place a pin. It needs no API key and works offline. The Wildcard swaps in
   borderless land polygons and hides the graticule.
-  *Note:* CARTO's Positron tiles (including `light_nolabels`) now return an "API key required" image without a key.
-  If you have a CARTO key, or prefer any other raster tiles, set
-  `VITE_TILE_URL=https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?api_key=…`
-  (and optionally `VITE_TILE_ATTRIBUTION`).
 * **Rebuilding data.** `npm run build-data` downloads the raw sources into `data-raw/` (git-ignored; `--force` to
   re-download) and regenerates `src/data/{cities,countries,land}.json`:
   * GeoNames `cities15000` → cities with population ≥100k, excluding neighbourhoods/historical places
@@ -231,6 +228,7 @@ Set `VITE_SITE_URL` to the public URL so the share text links there (it defaults
 ## Development helpers
 
 * `?date=YYYY-MM-DD` (dev server only) previews another day's trip. It's compiled out of production builds.
-* `window.__elsewhereMap` (dev only) exposes the Leaflet map, for scripted play-testing.
+* `window.__elsewhereGlobe` (dev only) exposes the globe; `__elsewhereGlobe.pickAt({ lat, lng })` places a pin, for
+  scripted play-testing.
 * To replay today while developing, clear `elsewhere:v1:*` keys in localStorage.
 # Elsewhere
